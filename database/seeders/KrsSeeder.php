@@ -19,6 +19,8 @@ class KrsSeeder extends Seeder
             DB::table('krs')->insert([
                 'npm' => $faker->randomElement($npms),
                 'kode_matakuliah' => $faker->randomElement($matkuls),
+                'semester' => $faker->numberBetween(1,9),
+                'tahun_akademik' => $faker->year(),
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);

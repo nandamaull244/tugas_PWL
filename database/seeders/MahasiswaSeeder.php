@@ -17,8 +17,15 @@ class MahasiswaSeeder extends Seeder
         for ($i = 0; $i < 20; $i++) {
             DB::table('mahasiswa')->insert([
                 'npm' => $faker->unique()->numerify('##########'),
-                'nidn' => $faker->randomElement($nidns),
-                'nama' => $faker->name,
+                'nama_mahasiswa' => $faker->name,
+                'jurusan' =>$faker->randomElement(
+                    [
+                        'teknik informatika',
+                        'sastra mesin',
+                        'teknik sipil',
+                        'teknik industri'
+                    ]
+                ),
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);

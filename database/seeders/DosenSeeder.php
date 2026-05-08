@@ -16,6 +16,7 @@ class DosenSeeder extends Seeder
             DB::table('dosen')->insert([
                 'nidn' => $faker->unique()->numerify('##########'), // 10 digit
                 'nama' => $faker->name,
+                'email' =>$faker->email,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);

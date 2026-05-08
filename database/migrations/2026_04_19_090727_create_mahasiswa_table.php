@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('mahasiswa', function (Blueprint $table) {
             $table->char('npm', 10)->primary();
-            $table->char('nidn', 10); // FK 
-            $table->string('nama', 50);
+            $table->string('nama_mahasiswa', 50);
+            $table->string('jurusan', 50);
             $table->timestamps();
         });
     }

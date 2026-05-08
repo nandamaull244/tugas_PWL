@@ -24,13 +24,6 @@ return new class extends Migration
                 ->on('matakuliah')
                 ->cascadeOnDelete();
         });
-                // mahasiswa -> dosen
-        Schema::table('mahasiswa', function (Blueprint $table) {
-            $table->foreign('nidn')
-                ->references('nidn')
-                ->on('dosen')
-                ->cascadeOnDelete();
-        });
 
 
         // krs -> mahasiswa & matakuliah
@@ -52,10 +45,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        // mahasiswa -> dosen
-        Schema::table('mahasiswa', function (Blueprint $table) {
-            $table->dropForeign(['nidn']);
-        });
 
         // jadwal -> dosen & matakuliah
         Schema::table('jadwal', function (Blueprint $table) {

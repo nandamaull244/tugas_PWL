@@ -14,7 +14,9 @@ return new class extends Migration
         Schema::create('krs', function (Blueprint $table) {
             $table->id();
             $table->char('npm', 10); // FK 
-            $table->char('kode_matakuliah', 8); // FK 
+            $table->char('kode_matakuliah', 8); 
+            $table->integer('semester');
+            $table->year('tahun_akademik');
             $table->timestamps();
         });
     }
